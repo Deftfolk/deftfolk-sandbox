@@ -32,7 +32,7 @@ engine:
     OPENAI_BASE_URL: https://maas.apps.ocp.cloud.rhai-tmm.dev/v1
     OPENAI_API_KEY: ${{ secrets.MODEL_API_KEY }}
   concurrency:
-    group: gh-aw-engineer-${{ github.workflow }}
+    group: gh-aw-engineer-${{ inputs.issue_number }}
 network:
   allowed: [defaults, python, maas.apps.ocp.cloud.rhai-tmm.dev]
 timeout-minutes: 30
