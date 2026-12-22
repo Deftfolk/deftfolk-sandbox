@@ -3,6 +3,7 @@ description: Deftfolk Reviewer persona. Independent review of agent pull request
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review]
+  bots: ["deftfolk-engineer[bot]"]
   stop-after: "+720h"
 permissions:
   contents: read
