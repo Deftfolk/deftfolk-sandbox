@@ -45,7 +45,7 @@ safe-outputs:
   threat-detection:
     engine:
       id: codex
-      model: publishers/prelude-maas/models/gemma4
+      model: publishers/prelude-maas/models/qwen38-27b
       env:
         OPENAI_BASE_URL: https://maas.apps.ocp.cloud.rhai-tmm.dev/v1
         OPENAI_API_KEY: ${{ secrets.MODEL_API_KEY }}
