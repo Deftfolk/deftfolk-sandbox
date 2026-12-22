@@ -1,5 +1,5 @@
 import unittest
-from src.greet import greet, shout
+from src.greet import greet, shout, whisper
 
 
 class Greet(unittest.TestCase):
@@ -14,6 +14,19 @@ class Shout(unittest.TestCase):
     def test_shout_rejects_empty_name(self):
         with self.assertRaises(ValueError):
             shout("")
+
+
+class Whisper(unittest.TestCase):
+    def test_whisper_returns_lowercase_greeting_with_ellipsis(self):
+        self.assertEqual(whisper("Ada"), "hello, ada...")
+
+    def test_whisper_rejects_empty_name(self):
+        with self.assertRaises(ValueError):
+            whisper("")
+
+    def test_whisper_rejects_whitespace_only_name(self):
+        with self.assertRaises(ValueError):
+            whisper("   \t\n")
 
 
 if __name__ == "__main__":
