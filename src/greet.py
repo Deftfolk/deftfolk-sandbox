@@ -3,3 +3,10 @@
 
 def greet(name):
     return f"Hello, {name}!"
+
+
+def whisper(name):
+    stripped = name.strip()
+    if not stripped:
+        raise ValueError("name must not be empty")
+    return f"hello, {stripped.lower()}..."
