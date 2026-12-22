@@ -1,5 +1,5 @@
 import unittest
-from src.greet import farewell, greet, shout, whisper
+from src.greet import count_vowels, farewell, greet, shout, whisper
 
 
 class Greet(unittest.TestCase):
@@ -36,6 +36,14 @@ class Whisper(unittest.TestCase):
     def test_whisper_rejects_whitespace_only_name(self):
         with self.assertRaises(ValueError):
             whisper("   \t\n")
+
+
+class CountVowels(unittest.TestCase):
+    def test_counts_vowels_case_insensitively(self):
+        self.assertEqual(count_vowels("Hello"), 2)
+
+    def test_empty_string_has_zero_vowels(self):
+        self.assertEqual(count_vowels(""), 0)
 
 
 if __name__ == "__main__":
