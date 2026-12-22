@@ -45,6 +45,11 @@ class CountVowels(unittest.TestCase):
     def test_empty_string_has_zero_vowels(self):
         self.assertEqual(count_vowels(""), 0)
 
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            count_vowels(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
 
 if __name__ == "__main__":
     unittest.main()
