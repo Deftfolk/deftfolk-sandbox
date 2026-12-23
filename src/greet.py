@@ -22,3 +22,10 @@ def whisper(name):
     if not stripped:
         raise ValueError("name must not be empty")
     return f"hello, {stripped.lower()}..."
+
+
+def count_vowels(text):
+    """Return the number of vowels (a, e, i, o, u, case-insensitive) in text."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return sum(1 for char in text.lower() if char in "aeiou")
