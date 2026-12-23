@@ -29,3 +29,8 @@ def count_vowels(text):
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     return sum(1 for char in text.lower() if char in "aeiou")
+
+
+def count_words(text):
+    """Return the number of whitespace-separated words in text."""
+    return len(text.split())
