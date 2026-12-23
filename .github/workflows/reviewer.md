@@ -18,14 +18,14 @@ permissions:
   issues: read
 engine:
   id: codex
-  model: ${{ secrets.DEFTFOLK_REVIEWER_MODEL }}
-  api-target: ${{ vars.DEFTFOLK_MODEL_HOST }}
+  model: publishers/prelude-maas/models/qwen38-27b
   env:
+    OPENAI_BASE_URL: https://maas.apps.ocp.cloud.rhai-tmm.dev/v1
     OPENAI_API_KEY: ${{ secrets.MODEL_API_KEY }}
   concurrency:
     group: gh-aw-reviewer-${{ github.event.pull_request.number || inputs.pull_request_number }}
 network:
-  allowed: [defaults]
+  allowed: [defaults, maas.apps.ocp.cloud.rhai-tmm.dev]
 timeout-minutes: 20
 concurrency:
   job-discriminator: ${{ github.run_id }}
@@ -46,9 +46,9 @@ safe-outputs:
   threat-detection:
     engine:
       id: codex
-      model: ${{ secrets.DEFTFOLK_DETECTION_MODEL }}
-      api-target: ${{ vars.DEFTFOLK_MODEL_HOST }}
+      model: publishers/prelude-maas/models/qwen38-27b
       env:
+        OPENAI_BASE_URL: https://maas.apps.ocp.cloud.rhai-tmm.dev/v1
         OPENAI_API_KEY: ${{ secrets.MODEL_API_KEY }}
 ---
 

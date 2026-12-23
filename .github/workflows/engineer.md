@@ -26,15 +26,15 @@ permissions:
   pull-requests: read
 engine:
   id: pi
-  model: ${{ secrets.DEFTFOLK_BUILDER_MODEL }}
+  model: openai/publishers/prelude-maas/models/glm-53-flash
   model-provider: openai
-  api-target: ${{ vars.DEFTFOLK_MODEL_HOST }}
   env:
+    OPENAI_BASE_URL: https://maas.apps.ocp.cloud.rhai-tmm.dev/v1
     OPENAI_API_KEY: ${{ secrets.MODEL_API_KEY }}
   concurrency:
     group: gh-aw-engineer-${{ inputs.issue_number }}
 network:
-  allowed: [defaults, python]
+  allowed: [defaults, python, maas.apps.ocp.cloud.rhai-tmm.dev]
 timeout-minutes: 30
 concurrency:
   job-discriminator: ${{ github.run_id }}
@@ -117,9 +117,9 @@ safe-outputs:
   threat-detection:
     engine:
       id: codex
-      model: ${{ secrets.DEFTFOLK_DETECTION_MODEL }}
-      api-target: ${{ vars.DEFTFOLK_MODEL_HOST }}
+      model: publishers/prelude-maas/models/qwen38-27b
       env:
+        OPENAI_BASE_URL: https://maas.apps.ocp.cloud.rhai-tmm.dev/v1
         OPENAI_API_KEY: ${{ secrets.MODEL_API_KEY }}
 ---
 
