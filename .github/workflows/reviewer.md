@@ -26,6 +26,8 @@ engine:
     group: gh-aw-reviewer-${{ github.event.pull_request.number || inputs.pull_request_number }}
 network:
   allowed: [defaults, maas.apps.ocp.cloud.rhai-tmm.dev]
+imports:  # Superpowers 7.1.0 skills (MIT, crew/vendor/superpowers), D-117
+  - shared/superpowers-verification-before-completion.md
 timeout-minutes: 20
 concurrency:
   job-discriminator: ${{ github.run_id }}
