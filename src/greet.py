@@ -36,3 +36,8 @@ def reverse_words(text):
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     return " ".join(reversed(text.split()))
+
+
+def count_words(text):
+    """Return the number of whitespace-separated words in text."""
+    return len(text.split())
