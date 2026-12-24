@@ -68,3 +68,10 @@ def title_case(text):
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     return " ".join(word.capitalize() for word in text.split())
+
+
+def initials(name):
+    """Return the upper-case first character of each whitespace-separated word in name."""
+    if not isinstance(name, str):
+        raise TypeError("name must be a string")
+    return "".join(word[0].upper() for word in name.split())
