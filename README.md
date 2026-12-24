@@ -35,6 +35,11 @@ Public test repository for Deftfolk spikes. Holds no secrets or private code.
   >>> reverse_words("hello world")
   'world hello'
   ```
+- `truncate(text, width)` — returns `text` shortened to `width` characters with a trailing ellipsis; `width` must be at least 4.
+  ```python
+  >>> truncate("hello world", 8)
+  'hello...'
+  ```
 
 ## Tests
 
