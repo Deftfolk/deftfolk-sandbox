@@ -1,5 +1,13 @@
 import unittest
-from src.greet import count_vowels, farewell, greet, reverse_words, shout, whisper
+from src.greet import (
+    count_vowels,
+    farewell,
+    greet,
+    is_palindrome,
+    reverse_words,
+    shout,
+    whisper,
+)
 
 
 class Greet(unittest.TestCase):
@@ -67,6 +75,28 @@ class ReverseWords(unittest.TestCase):
     def test_rejects_non_string_text(self):
         with self.assertRaises(TypeError) as ctx:
             reverse_words(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
+
+class IsPalindrome(unittest.TestCase):
+    def test_panama_phrase_is_palindrome(self):
+        self.assertIs(is_palindrome("A man, a plan, a canal: Panama"), True)
+
+    def test_plain_word_is_not_palindrome(self):
+        self.assertIs(is_palindrome("hello"), False)
+
+    def test_ignores_case_spaces_and_punctuation(self):
+        self.assertIs(is_palindrome("No lemon, no melon!"), True)
+
+    def test_empty_string_is_palindrome(self):
+        self.assertIs(is_palindrome(""), True)
+
+    def test_string_without_letters_or_digits_is_palindrome(self):
+        self.assertIs(is_palindrome("!?., "), True)
+
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            is_palindrome(123)
         self.assertEqual(str(ctx.exception), "text must be a string")
 
 

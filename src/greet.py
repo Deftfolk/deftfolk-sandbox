@@ -36,3 +36,12 @@ def reverse_words(text):
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     return " ".join(reversed(text.split()))
+
+
+def is_palindrome(text):
+    """Return True if the letters and digits of text, lower-cased, read the
+    same backwards; strings with no letters or digits count as palindromes."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    cleaned = [char for char in text.lower() if char.isalnum()]
+    return cleaned == cleaned[::-1]
