@@ -35,6 +35,11 @@ Public test repository for Deftfolk spikes. Holds no secrets or private code.
   >>> reverse_words("hello world")
   'world hello'
   ```
+- `count_words(text)` — returns the number of whitespace-separated words in `text`.
+  ```python
+  >>> count_words("hello big world")
+  3
+  ```
 
 ## Tests
 
