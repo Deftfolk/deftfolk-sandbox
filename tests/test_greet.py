@@ -4,6 +4,7 @@ from src.greet import (
     count_words,
     farewell,
     greet,
+    initials,
     is_palindrome,
     reverse_words,
     shout,
@@ -132,6 +133,28 @@ class Truncate(unittest.TestCase):
         with self.assertRaises(TypeError) as ctx:
             truncate(123, 8)
         self.assertEqual(str(ctx.exception), "text must be a string")
+
+
+class Initials(unittest.TestCase):
+    def test_returns_first_letter_of_each_word_upper_cased(self):
+        self.assertEqual(initials("ada lovelace"), "AL")
+
+    def test_uses_only_first_character_and_upper_cases_result(self):
+        self.assertEqual(initials("GRACE hopper"), "GH")
+
+    def test_collapses_leading_trailing_and_repeated_whitespace(self):
+        self.assertEqual(initials("  ada   lovelace  "), "AL")
+
+    def test_empty_string_returns_empty_string(self):
+        self.assertEqual(initials(""), "")
+
+    def test_whitespace_only_string_returns_empty_string(self):
+        self.assertEqual(initials("   "), "")
+
+    def test_rejects_non_string_name(self):
+        with self.assertRaises(TypeError) as ctx:
+            initials(123)
+        self.assertEqual(str(ctx.exception), "name must be a string")
 
 
 class TitleCase(unittest.TestCase):
