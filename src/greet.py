@@ -36,3 +36,10 @@ def reverse_words(text):
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     return " ".join(reversed(text.split()))
+
+
+def title_case(text):
+    """Return text with each whitespace-separated word capitalised, joined by single spaces."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return " ".join(word.capitalize() for word in text.split())
