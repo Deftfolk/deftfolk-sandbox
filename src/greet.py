@@ -24,6 +24,17 @@ def whisper(name):
     return f"hello, {stripped.lower()}..."
 
 
+def truncate(text, width):
+    """Return text shortened to width characters with a trailing ellipsis."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    if width < 4:
+        raise ValueError("width must be at least 4")
+    if len(text) <= width:
+        return text
+    return text[: width - 3] + "..."
+
+
 def count_vowels(text):
     """Return the number of vowels (a, e, i, o, u, case-insensitive) in text."""
     if not isinstance(text, str):
