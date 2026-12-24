@@ -1,5 +1,5 @@
 import unittest
-from src.greet import count_vowels, farewell, greet, reverse_words, shout, whisper
+from src.greet import count_vowels, farewell, greet, reverse_words, shout, truncate, whisper
 
 
 class Greet(unittest.TestCase):
@@ -67,6 +67,23 @@ class ReverseWords(unittest.TestCase):
     def test_rejects_non_string_text(self):
         with self.assertRaises(TypeError) as ctx:
             reverse_words(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
+
+class Truncate(unittest.TestCase):
+    def test_returns_text_unchanged_when_text_fits_width(self):
+        self.assertEqual(truncate("Hi", 8), "Hi")
+
+    def test_truncates_long_text_with_ellipsis(self):
+        self.assertEqual(truncate("Hello, world", 8), "Hello...")
+
+    def test_rejects_width_below_four(self):
+        with self.assertRaises(ValueError):
+            truncate("Hello, world", 3)
+
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            truncate(123, 8)
         self.assertEqual(str(ctx.exception), "text must be a string")
 
 
