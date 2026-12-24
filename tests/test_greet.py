@@ -8,6 +8,7 @@ from src.greet import (
     reverse_words,
     shout,
     title_case,
+    truncate,
     whisper,
 )
 
@@ -110,6 +111,26 @@ class IsPalindrome(unittest.TestCase):
     def test_rejects_non_string_text(self):
         with self.assertRaises(TypeError) as ctx:
             is_palindrome(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
+
+class Truncate(unittest.TestCase):
+    def test_returns_text_unchanged_when_text_fits_width(self):
+        self.assertEqual(truncate("Hi", 8), "Hi")
+
+    def test_returns_text_unchanged_when_text_length_equals_width(self):
+        self.assertEqual(truncate("12345678", 8), "12345678")
+
+    def test_truncates_long_text_with_ellipsis(self):
+        self.assertEqual(truncate("Hello, world", 8), "Hello...")
+
+    def test_rejects_width_below_four(self):
+        with self.assertRaises(ValueError):
+            truncate("Hello, world", 3)
+
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            truncate(123, 8)
         self.assertEqual(str(ctx.exception), "text must be a string")
 
 
