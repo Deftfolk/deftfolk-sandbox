@@ -1,5 +1,5 @@
 import unittest
-from src.greet import count_vowels, farewell, greet, shout, whisper
+from src.greet import count_vowels, farewell, greet, reverse_words, shout, whisper
 
 
 class Greet(unittest.TestCase):
@@ -48,6 +48,25 @@ class CountVowels(unittest.TestCase):
     def test_rejects_non_string_text(self):
         with self.assertRaises(TypeError) as ctx:
             count_vowels(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
+
+class ReverseWords(unittest.TestCase):
+    def test_reverses_word_order(self):
+        self.assertEqual(reverse_words("hello world"), "world hello")
+
+    def test_collapses_leading_trailing_and_repeated_whitespace(self):
+        self.assertEqual(reverse_words("  hello   world  "), "world hello")
+
+    def test_empty_string_returns_empty_string(self):
+        self.assertEqual(reverse_words(""), "")
+
+    def test_whitespace_only_string_returns_empty_string(self):
+        self.assertEqual(reverse_words("   "), "")
+
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            reverse_words(123)
         self.assertEqual(str(ctx.exception), "text must be a string")
 
 

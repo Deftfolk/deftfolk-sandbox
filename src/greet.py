@@ -29,3 +29,10 @@ def count_vowels(text):
     if not isinstance(text, str):
         raise TypeError("text must be a string")
     return sum(1 for char in text.lower() if char in "aeiou")
+
+
+def reverse_words(text):
+    """Return text with its whitespace-separated words in reverse order."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return " ".join(reversed(text.split()))
