@@ -50,3 +50,10 @@ def is_palindrome(text):
         raise TypeError("text must be a string")
     cleaned = [char for char in text.lower() if char.isalnum()]
     return cleaned == cleaned[::-1]
+
+
+def title_case(text):
+    """Return text with each whitespace-separated word capitalised, joined by single spaces."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return " ".join(word.capitalize() for word in text.split())
