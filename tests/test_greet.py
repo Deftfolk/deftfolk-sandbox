@@ -7,6 +7,7 @@ from src.greet import (
     is_palindrome,
     reverse_words,
     shout,
+    title_case,
     whisper,
 )
 
@@ -109,6 +110,19 @@ class IsPalindrome(unittest.TestCase):
     def test_rejects_non_string_text(self):
         with self.assertRaises(TypeError) as ctx:
             is_palindrome(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
+
+class TitleCase(unittest.TestCase):
+    def test_upper_cases_first_letter_and_lowers_rest_of_each_word(self):
+        self.assertEqual(title_case("hello  wORLD"), "Hello World")
+
+    def test_empty_string_returns_empty_string(self):
+        self.assertEqual(title_case(""), "")
+
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            title_case(123)
         self.assertEqual(str(ctx.exception), "text must be a string")
 
 
