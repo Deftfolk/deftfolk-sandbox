@@ -41,3 +41,10 @@ def reverse_words(text):
 def count_words(text):
     """Return the number of whitespace-separated words in text."""
     return len(text.split())
+
+
+def title_case(text):
+    """Return text with each whitespace-separated word capitalised, joined by single spaces."""
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+    return " ".join(word.capitalize() for word in text.split())
