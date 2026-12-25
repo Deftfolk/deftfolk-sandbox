@@ -73,6 +73,15 @@ class CountWords(unittest.TestCase):
     def test_space_only_string_has_zero_words(self):
         self.assertEqual(count_words("   "), 0)
 
+    def test_rejects_non_string_text(self):
+        with self.assertRaises(TypeError) as ctx:
+            count_words(123)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
+        with self.assertRaises(TypeError) as ctx:
+            count_words(None)
+        self.assertEqual(str(ctx.exception), "text must be a string")
+
 
 class CountVowels(unittest.TestCase):
     def test_counts_vowels_case_insensitively(self):
