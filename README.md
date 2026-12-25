@@ -5,7 +5,7 @@ Public test repository for Deftfolk spikes. Holds no secrets or private code.
 
 `src/greet.py` offers these public functions:
 
-- `greet(name)` — returns a friendly greeting for `name`.
+- `greet(name)` — returns a friendly greeting for `name`; rejects an empty name.
   ```python
   >>> greet("Ada")
   'Hello, Ada!'
