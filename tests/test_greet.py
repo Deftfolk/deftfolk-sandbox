@@ -18,6 +18,19 @@ class Greet(unittest.TestCase):
     def test_greet(self):
         self.assertEqual(greet("Ada"), "Hello, Ada!")
 
+    def test_greet_rejects_empty_name(self):
+        with self.assertRaises(ValueError) as ctx:
+            greet("")
+        self.assertEqual(str(ctx.exception), "name must not be empty")
+
+    def test_greet_interpolates_whitespace_only_name_unchanged(self):
+        self.assertEqual(greet("   "), "Hello,    !")
+
+    def test_greet_rejects_none_name(self):
+        with self.assertRaises(ValueError) as ctx:
+            greet(None)
+        self.assertEqual(str(ctx.exception), "name must not be empty")
+
 
 class Farewell(unittest.TestCase):
     def test_farewell(self):
